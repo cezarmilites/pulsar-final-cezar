@@ -1,3 +1,4 @@
+import { PulsarIllustration } from "@/components/PulsarBrand";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
@@ -271,12 +272,19 @@ export default function Dashboard() {
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6 p-4 sm:p-6">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-sm text-muted-foreground">{greeting()},</p>
-          <h1 className="text-3xl font-bold tracking-tight">{s.profile?.name || "Cezar"}</h1>
-          <p className="text-sm text-muted-foreground">Sua central pessoal de estudos — o próximo passo está sempre aqui.</p>
+      <header className="cosmic-hero">
+        <div className="cosmic-hero-grid" aria-hidden="true" />
+        <div className="cosmic-hero-copy">
+          <p className="cosmic-eyebrow"><span /> Central de estudos</p>
+          <p className="mt-4 text-sm text-violet-200/80">{greeting()},</p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">{s.profile?.name || "Cezar"}</h1>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-300">Seu espaço de estudos, foco e evolução. Continue de onde parou.</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Link href="/foco" className="cosmic-action"><Play className="size-4" /> Abrir foco</Link>
+            <Link href="/cursos" className="cosmic-action cosmic-action-secondary"><GraduationCap className="size-4" /> Meus cursos</Link>
+          </div>
         </div>
+        <div className="cosmic-hero-art"><PulsarIllustration /></div>
       </header>
 
       <section className="flex flex-wrap items-center gap-4 rounded-3xl border border-violet-300/20 bg-gradient-to-r from-violet-500/[0.14] via-[#17122e]/80 to-emerald-400/[0.08] p-4 sm:p-5">

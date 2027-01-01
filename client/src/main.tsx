@@ -7,6 +7,7 @@ import superjson from "superjson";
 import App from "./App";
 import { loginError, startLogin } from "./const";
 import "./index.css";
+import "./cosmic.css";
 
 const queryClient = new QueryClient();
 

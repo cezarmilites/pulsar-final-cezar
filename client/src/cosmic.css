@@ -1,0 +1,147 @@
+.cosmic-app {
+  position: relative;
+  isolation: isolate;
+  background: #080716;
+}
+.cosmic-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse at 75% 5%, #21133e 0%, transparent 42%),
+    radial-gradient(ellipse at 12% 85%, #102b3a 0%, transparent 38%),
+    linear-gradient(150deg, #0b0920, #080716 60%, #100a22);
+}
+.cosmic-nebula {
+  position: absolute;
+  width: 65vw;
+  height: 55vh;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: .55;
+  will-change: transform;
+}
+.cosmic-nebula-violet {
+  left: 32%; top: -30%;
+  background: radial-gradient(ellipse, #7644c8 0%, #47227e 35%, transparent 72%);
+  animation: nebula-violet 28s ease-in-out infinite alternate;
+}
+.cosmic-nebula-teal {
+  right: -24%; bottom: -24%;
+  background: radial-gradient(ellipse, #157b86 0%, #235078 38%, transparent 72%);
+  animation: nebula-teal 34s ease-in-out infinite alternate;
+}
+.cosmic-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cosmic-meteor {
+  position: absolute;
+  width: clamp(80px, 14vw, 190px);
+  height: 2px;
+  border-radius: 50%;
+  transform-origin: right center;
+  background: linear-gradient(90deg, transparent, #8de9ff 75%, #fff);
+  box-shadow: 6px 0 9px 1px #a4dcff;
+  opacity: 0;
+  animation: cosmic-meteor 12s linear infinite;
+}
+.cosmic-meteor-one { top: 13%; left: 68%; }
+.cosmic-meteor-two { top: 38%; left: 83%; animation-delay: -7s; animation-duration: 17s; }
+@keyframes nebula-violet { to { transform: translate(-13vw, 10vh) scale(1.15); } }
+@keyframes nebula-teal { to { transform: translate(-12vw, -8vh) scale(1.1); } }
+@keyframes cosmic-meteor {
+  0%, 72% { opacity: 0; transform: translate(0, 0) rotate(-27deg) scaleX(.4); }
+  74% { opacity: .85; }
+  82%, 100% { opacity: 0; transform: translate(-38vw, 23vh) rotate(-27deg) scaleX(1); }
+}
+.pulsar-brand-mark {
+  display: inline-flex;
+  flex: none;
+  border-radius: 25%;
+  position: relative;
+  box-shadow: 0 0 22px #8365fa48;
+  transition: filter .25s, transform .25s;
+}
+.pulsar-brand-mark img { width: 100%; height: 100%; }
+a:hover .pulsar-brand-mark { transform: rotate(-5deg) scale(1.06); filter: brightness(1.2); }
+.brand-version { color: #a6e8f2; font-size: .65em; letter-spacing: .05em; vertical-align: top; }
+.cosmic-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 245px;
+  padding: clamp(20px, 3.2vw, 38px);
+  border: 1px solid #a995ff42;
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 83% 47%, #5b39a65c, transparent 40%),
+    linear-gradient(115deg, #1b1336ed, #151331e8 58%, #122c3bea);
+  box-shadow: 0 16px 45px #03020e55, inset 0 1px #d0c1ff1a;
+}
+.cosmic-hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image: linear-gradient(#a996ff27 1px, transparent 1px), linear-gradient(90deg, #a996ff27 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: linear-gradient(90deg, transparent 20%, #000 100%);
+}
+.cosmic-hero-copy { position: relative; z-index: 1; min-width: 0; }
+.cosmic-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #b8eefa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.cosmic-eyebrow span {
+  width: 7px; height: 7px; border-radius: 50%; background: #7cece9;
+  box-shadow: 0 0 12px #65e9e4;
+  animation: cosmic-glow 3s ease-in-out infinite;
+}
+@keyframes cosmic-glow { 50% { opacity: .55; } }
+.cosmic-hero-art { position: relative; flex: 0 1 270px; min-width: 110px; }
+.pulsar-illustration { width: 100%; display: block; overflow: visible; }
+.pulsar-orbit-back { transform-origin: 130px 109px; animation: cosmic-orbit 32s linear infinite; }
+.pulsar-sparkle { transform-origin: 130px 109px; animation: cosmic-glow 3.5s ease-in-out infinite; }
+@keyframes cosmic-orbit { to { transform: rotate(360deg); } }
+.cosmic-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: 1px solid #b9a5ff80; border-radius: 12px; padding: 9px 14px;
+  color: #fff; font-size: 13px; font-weight: 600;
+  background: linear-gradient(120deg, #6846c5, #5142a5);
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.cosmic-action:hover { transform: translateY(-2px); box-shadow: 0 5px 18px #8a65ff55; }
+.cosmic-action-secondary { background: #ffffff0a; border-color: #d5caff30; }
+.cosmic-app [data-slot="card"] {
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+  background-image: linear-gradient(135deg, #ffffff07, transparent 60%);
+}
+@media (hover: hover) {
+  .cosmic-app [data-slot="card"]:hover {
+    border-color: #a995ff65;
+    box-shadow: 0 8px 28px #09031860, 0 0 18px #865bff16;
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 600px) {
+  .cosmic-hero { min-height: 205px; padding: 19px 15px; gap: 2px; border-radius: 20px; }
+  .cosmic-hero-art { flex-basis: 33%; min-width: 78px; }
+  .cosmic-action { padding: 8px 10px; font-size: 12px; }
+  .cosmic-nebula { filter: blur(45px); }
+  .cosmic-meteor-two { display: none; }
+}
+.cosmic-app.cosmic-reduced *, .cosmic-app.cosmic-reduced *::before, .cosmic-app.cosmic-reduced *::after {
+  animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-nebula, .cosmic-meteor, .pulsar-orbit-back, .pulsar-sparkle, .cosmic-eyebrow span { animation: none; }
+  .cosmic-meteor { display: none; }
+}
