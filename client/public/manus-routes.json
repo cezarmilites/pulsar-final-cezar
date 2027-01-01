@@ -1,0 +1,61 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Início",
+      "entry": true
+    },
+    {
+      "path": "/ranking",
+      "title": "Ranking"
+    },
+    {
+      "path": "/cursos",
+      "title": "Cursos"
+    },
+    {
+      "path": "/kanban",
+      "title": "Kanban"
+    },
+    {
+      "path": "/fluxogramas",
+      "title": "Fluxogramas"
+    },
+    {
+      "path": "/foco",
+      "title": "Foco"
+    },
+    {
+      "path": "/memoria",
+      "title": "Memória"
+    },
+    {
+      "path": "/rotina",
+      "title": "Rotina"
+    },
+    {
+      "path": "/vida",
+      "title": "Vida"
+    },
+    {
+      "path": "/agenda",
+      "title": "Agenda"
+    },
+    {
+      "path": "/biblioteca",
+      "title": "Biblioteca"
+    },
+    {
+      "path": "/configuracoes",
+      "title": "Configurações"
+    },
+    {
+      "path": "/contas",
+      "title": "Contas"
+    },
+    {
+      "path": "/compras",
+      "title": "Compras"
+    }
+  ]
+}

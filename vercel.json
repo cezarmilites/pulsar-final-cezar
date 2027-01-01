@@ -1,0 +1,1 @@
+{"buildCommand":"VITE_LOCAL_ONLY=true pnpm build:static","outputDirectory":"dist/public","framework":"vite","rewrites":[{"source":"/((?!assets/|icons/).*)","destination":"/index.html"}]}
