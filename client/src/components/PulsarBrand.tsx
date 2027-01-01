@@ -4,6 +4,19 @@ export function PulsarMark({ size = 42 }: { size?: number }) {
   return <span className="pulsar-brand-mark" style={{ width: size, height: size }} aria-hidden="true"><img src="/icon.svg" alt="" /></span>;
 }
 
+export function HeroStars() {
+  return (
+    <div className="cosmic-hero-stars" aria-hidden="true">
+      {Array.from({ length: 54 }, (_, i) => {
+        const x = 33 + ((i * 73 + 19) % 661) / 10;
+        const y = 4 + ((i * 47 + 11) % 911) / 10;
+        return <i key={i} className={i % 9 === 0 ? "hero-star hero-star-bright" : "hero-star"}
+          style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${-(i % 11) * .37}s`, animationDuration: `${2.4 + (i % 5) * .55}s` }} />;
+      })}
+    </div>
+  );
+}
+
 /** Original vector illustration for the dashboard, with independently moving orbits. */
 export function PulsarIllustration() {
   const id = useId().replace(/:/g, "");

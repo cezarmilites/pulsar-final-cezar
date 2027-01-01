@@ -1,4 +1,4 @@
-import { PulsarIllustration } from "@/components/PulsarBrand";
+import { HeroStars, PulsarIllustration } from "@/components/PulsarBrand";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
@@ -274,6 +274,7 @@ export default function Dashboard() {
     <div className="mx-auto w-full max-w-6xl space-y-6 p-4 sm:p-6">
       <header className="cosmic-hero">
         <div className="cosmic-hero-grid" aria-hidden="true" />
+        <HeroStars />
         <div className="cosmic-hero-copy">
           <p className="cosmic-eyebrow"><span /> Central de estudos</p>
           <p className="mt-4 text-sm text-violet-200/80">{greeting()},</p>
